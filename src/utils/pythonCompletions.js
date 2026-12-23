@@ -314,6 +314,78 @@ const NUMPY_ITEMS = [
   ['bool_', 'bool_', 'np.bool_'],
 ];
 
+const PANDAS_ITEMS = [
+  ['read_csv', 'read_csv(${1:file_name})', 'pd.read_csv(filepath_or_buffer, ...) -> DataFrame'],
+  ['read_excel', 'read_excel(${1:file_name})', 'pd.read_excel(io, ...) -> DataFrame'],
+  ['read_json', 'read_json(${1:file_name})', 'pd.read_json(path_or_buf, ...) -> DataFrame'],
+  ['DataFrame', 'DataFrame(${1:data})', 'pd.DataFrame(data=None, columns=None)'],
+  ['Series', 'Series(${1:data})', 'pd.Series(data=None, index=None)'],
+  ['concat', 'concat([${1:df1}, ${2:df2}])', 'pd.concat(objs, axis=0, ignore_index=False)'],
+  ['merge', 'merge(${1:left}, ${2:right}, on=${3:"key"})', 'pd.merge(left, right, how="inner", on=None)'],
+  ['to_numeric', 'to_numeric(${1:s})', 'pd.to_numeric(arg, errors="raise")'],
+  ['to_datetime', 'to_datetime(${1:s})', 'pd.to_datetime(arg, format=None)'],
+  ['isna', 'isna(${1:obj})', 'pd.isna(obj)'],
+  ['isnull', 'isnull(${1:obj})', 'pd.isnull(obj)'],
+  ['notna', 'notna(${1:obj})', 'pd.notna(obj)'],
+  ['notnull', 'notnull(${1:obj})', 'pd.notnull(obj)'],
+  ['pivot_table', 'pivot_table(${1:df}, values=${2:"val"}, index=${3:"idx"})', 'pd.pivot_table(...)'],
+  ['crosstab', 'crosstab(${1:index}, ${2:columns})', 'pd.crosstab(index, columns)'],
+  ['cut', 'cut(${1:x}, bins=${2:bins})', 'pd.cut(x, bins)'],
+  ['qcut', 'qcut(${1:x}, q=${2:4})', 'pd.qcut(x, q)'],
+  ['unique', 'unique(${1:values})', 'pd.unique(values)'],
+  ['value_counts', 'value_counts(${1:values})', 'pd.value_counts(values)'],
+  ['NA', 'NA', 'pd.NA'],
+  ['NaT', 'NaT', 'pd.NaT'],
+];
+
+const PANDAS_DF_METHODS = [
+  ['head', 'head(${1:5})', 'df.head(n=5)'],
+  ['tail', 'tail(${1:5})', 'df.tail(n=5)'],
+  ['info', 'info()', 'df.info()'],
+  ['describe', 'describe()', 'df.describe()'],
+  ['columns', 'columns', 'df.columns: Index'],
+  ['dtypes', 'dtypes', 'df.dtypes: Series'],
+  ['values', 'values', 'df.values: ndarray'],
+  ['to_numpy', 'to_numpy()', 'df/Series.to_numpy() -> ndarray'],
+  ['to_dict', 'to_dict(orient=${1:"records"})', 'df.to_dict(orient="dict")'],
+  ['to_list', 'to_list()', 'Series.to_list() -> list'],
+  ['to_csv', 'to_csv(${1:path}, index=False)', 'df.to_csv(path_or_buf, index=True)'],
+  ['iterrows', 'iterrows()', 'df.iterrows() -> (index, Series)'],
+  ['itertuples', 'itertuples(index=False)', 'df.itertuples(index=True, name="Pandas")'],
+  ['loc', 'loc[${1:row}, ${2:col}]', 'df.loc[row_indexer, col_indexer]'],
+  ['iloc', 'iloc[${1:row}, ${2:col}]', 'df.iloc[row_idx, col_idx]'],
+  ['at', 'at[${1:row}, ${2:col}]', 'df.at[row_label, col_label]'],
+  ['iat', 'iat[${1:row}, ${2:col}]', 'df.iat[row_idx, col_idx]'],
+  ['groupby', 'groupby(${1:"col"})', 'df.groupby(by, ...)'],
+  ['sort_values', 'sort_values(by=${1:"col"}, ascending=${2:True})', 'df.sort_values(by, ascending=True)'],
+  ['sort_index', 'sort_index(ascending=${1:True})', 'df.sort_index(ascending=True)'],
+  ['reset_index', 'reset_index(drop=${1:True})', 'df.reset_index(drop=False)'],
+  ['set_index', 'set_index(${1:"col"})', 'df.set_index(keys)'],
+  ['rename', 'rename(columns={${1:"old"}: ${2:"new"}})', 'df.rename(columns=...)'],
+  ['drop', 'drop(columns=[${1:"col"}])', 'df.drop(labels=None, axis=0, columns=None)'],
+  ['drop_duplicates', 'drop_duplicates()', 'df.drop_duplicates(subset=None, keep="first")'],
+  ['dropna', 'dropna()', 'df.dropna(axis=0, how="any")'],
+  ['fillna', 'fillna(${1:0})', 'df.fillna(value)'],
+  ['isna', 'isna()', 'df/Series.isna() -> bool'],
+  ['isnull', 'isnull()', 'df/Series.isnull() -> bool'],
+  ['notna', 'notna()', 'df/Series.notna() -> bool'],
+  ['notnull', 'notnull()', 'df/Series.notnull() -> bool'],
+  ['isin', 'isin(${1:values})', 'df/Series.isin(values)'],
+  ['apply', 'apply(${1:func})', 'df/Series.apply(func, axis=0)'],
+  ['agg', 'agg(${1:"mean"})', 'df/GroupBy.agg(func)'],
+  ['aggregate', 'aggregate(${1:func})', 'df/GroupBy.aggregate(func)'],
+  ['transform', 'transform(${1:func})', 'df/GroupBy.transform(func)'],
+  ['merge', 'merge(${1:other}, on=${2:"key"})', 'df.merge(right, how="inner", on=None)'],
+  ['query', 'query(${1:"expr"})', 'df.query(expr)'],
+  ['value_counts', 'value_counts()', 'Series.value_counts(normalize=False)'],
+  ['nunique', 'nunique()', 'df/Series.nunique()'],
+  ['nlargest', 'nlargest(${1:10}, ${2:"col"})', 'df.nlargest(n, columns)'],
+  ['nsmallest', 'nsmallest(${1:10}, ${2:"col"})', 'df.nsmallest(n, columns)'],
+  ['idxmax', 'idxmax()', 'df/Series.idxmax()'],
+  ['idxmin', 'idxmin()', 'df/Series.idxmin()'],
+  ['empty', 'empty', 'df/Series.empty: bool'],
+];
+
 const MODULE_METHODS = {
   re: [
     ['match', 'match(${1:pattern}, ${2:string})', 're.match(pattern, string)'],
@@ -465,22 +537,25 @@ export function registerPythonIntelliSense(monaco) {
         endColumn: position.column,
       });
 
-      // Exact module/np dot access (e.g., np., re., datetime., math., csv., os., json., collections.)
+      // Exact module/np/pd dot access (e.g., np., pd., re., datetime., math., csv., os., json., collections.)
       const simpleDotMatch = linePrefix.match(/(?:^|[^A-Za-z0-9_.\])])([A-Za-z_][A-Za-z0-9_]*)\.\w*$/);
       if (simpleDotMatch) {
         const objName = simpleDotMatch[1];
         if (objName === 'np' || objName === 'numpy') {
           return { suggestions: toMemberSuggestions(monaco, NUMPY_ITEMS, range) };
         }
+        if (objName === 'pd' || objName === 'pandas') {
+          return { suggestions: toMemberSuggestions(monaco, PANDAS_ITEMS, range) };
+        }
         if (MODULE_METHODS[objName]) {
           return { suggestions: toMemberSuggestions(monaco, MODULE_METHODS[objName], range) };
         }
       }
 
-      // General or chained dot access (e.g., s.strip()., parts[-1]., self.student., arr.)
+      // General or chained dot access (e.g., s.strip()., parts[-1]., self.student., arr., df.)
       if (/(?:[A-Za-z0-9_)\]]|['"])\.\w*$/.test(linePrefix)) {
         return {
-          suggestions: toMemberSuggestions(monaco, [...DOT_METHODS, ...NUMPY_ITEMS], range),
+          suggestions: toMemberSuggestions(monaco, [...DOT_METHODS, ...PANDAS_DF_METHODS, ...NUMPY_ITEMS], range),
         };
       }
 

@@ -64,7 +64,7 @@ http://localhost:5173
 ### Cách 1: Đưa lên server online miễn phí (Render / Railway)
 1. Tạo một repository mới trên GitHub và push thư mục `vpl-practice` lên.
 2. Vào [render.com](https://render.com) → **New** → **Blueprint** (hoặc **Web Service**) → chọn repo vừa push.
-3. Render sẽ tự đọc file `render.yaml` và `Dockerfile` (có sẵn Node.js + Python 3 + `numpy`), build và cấp link `https://<ten-app>.onrender.com`.
+3. Render sẽ tự đọc file `render.yaml` và `Dockerfile` (có sẵn Node.js + Python 3 + `numpy` + `pandas`), build và cấp link `https://<ten-app>.onrender.com`.
 
 ### Cách 2: Chạy bằng Docker
 ```bash

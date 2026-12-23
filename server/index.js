@@ -39,7 +39,7 @@ app.use((req, res, next) => {
 });
 
 const PYTHON_CMD = process.platform === 'win32' ? 'python' : 'python3';
-const EXEC_TIMEOUT_MS = 5000;
+const EXEC_TIMEOUT_MS = 15000;
 
 function runPythonScript(cwd, scriptPath) {
   return new Promise((resolve) => {

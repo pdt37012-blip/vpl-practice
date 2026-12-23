@@ -268,7 +268,7 @@ export default function App() {
             value={language}
             onChange={(e) => setLanguage(e.target.value)}
           >
-            <option value="python">Python 3 (with NumPy)</option>
+            <option value="python">Python 3 (NumPy, Pandas)</option>
           </select>
         </div>
       </header>
